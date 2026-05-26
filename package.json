@@ -1,0 +1,26 @@
+{
+  "name": "smart-path-ai-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Executive career portal — static UI with Express API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build:web": "cd frontend && npm run build",
+    "api": "cd backend && PYTHONPATH=. sh -c \"if [ -x .venv/bin/python ]; then exec .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000; else exec python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8000; fi\"",
+    "stack": "concurrently -n web,api -c green,blue \"npm run start\" \"npm run api\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2",
+    "http-proxy-middleware": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "pdfkit": "^0.15.0"
+  }
+}
